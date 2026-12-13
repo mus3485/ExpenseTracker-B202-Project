@@ -1,23 +1,10 @@
-public class Credit {
-    private String description;
-    private double amount;
-    private String date;
+public class Credit extends Transaction {
 
     public Credit(String description, double amount, String date) {
-        this.description = description;
-        this.amount = amount;
-        this.date = date;
+        super(description, amount, date);
     }
-    public String getDescription() {
-        return description;
-    }
-    public double getAmount() {
-        return amount;
-    }
-    public String getDate() {
-        return date;
-    }
+    @Override
     public double applyTo(double balance) {
-        return balance + amount;
+        return balance + getAmount();
     }
 }
