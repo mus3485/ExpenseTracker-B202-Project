@@ -6,5 +6,12 @@ public class Main {
         System.out.println(income.getAmount());
         System.out.println(income.getDate());
         System.out.println("New Balance: " + income.applyTo(0));
+
+        Debit food = new Debit("Groceries", 50, "2026-12-13");
+        System.out.println(food.getDescription());
+        System.out.println(food.getAmount());
+        System.out.println(food.getDate());
+        System.out.println("New Balance: " + food.applyTo(1350));
+
     }
 }
