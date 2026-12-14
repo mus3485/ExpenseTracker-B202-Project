@@ -18,6 +18,7 @@ public class Main {
             wallet.addTransaction(income);
             wallet.addTransaction(food);
             System.out.println("Wallet balance: " + wallet.getBalance());
+            wallet.saveToFile();
             wallet.addTransaction(new Debit("Mistake", 0, "2026-12-14"));
         }
         catch (AmountException e) {
