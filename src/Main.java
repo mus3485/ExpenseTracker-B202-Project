@@ -13,5 +13,16 @@ public class Main {
         System.out.println(food.getDate());
         System.out.println("New Balance: " + food.applyTo(1350));
 
+        Account wallet = new Account();
+        try {
+            wallet.addTransaction(income);
+            wallet.addTransaction(food);
+            System.out.println("Wallet balance: " + wallet.getBalance());
+            wallet.addTransaction(new Debit("Mistake", 0, "2026-12-14"));
+        }
+        catch (AmountException e) {
+            System.out.println(e.getMessage());
+        }
+
     }
 }
