@@ -14,6 +14,8 @@ public class Main {
         System.out.println("New Balance: " + food.applyTo(1350));
 
         Account wallet = new Account();
+        wallet.loadFromFile();
+        System.out.println("Loaded balance: " + wallet.getBalance());
         try {
             wallet.addTransaction(income);
             wallet.addTransaction(food);

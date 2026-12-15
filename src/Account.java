@@ -36,5 +36,32 @@ public class Account {
 
 
     }
-}
+    public void loadFromFile() {
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader("transactions.txt"));
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                double amount = Double.parseDouble(parts[2]);
+                if (parts[0].equals("Credit")) {
+                    addTransaction(new Credit(parts[1], amount, parts[3]));
+                }
+                else {
+                    addTransaction(new Debit(parts[1], amount, parts[3]));
+                }
+            }
+            reader.close();
+        }
+        catch (FileNotFoundException e) {
+            System.out.println("No saved data yet. Starting fresh.");
+        }
+    catch (AmountException e) {
+        System.out.println("Wrong input: " + e.getMessage());
+        }
+        catch (IOException e) {
+            System.out.println("Loading problem: " + e.getMessage());
+        }
+    }
+    }
+
 
