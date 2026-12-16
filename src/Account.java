@@ -1,10 +1,12 @@
 import java.util.ArrayList;
 import java.io.*;
 
+// The wallet: keeps all transactions, the balance, and saves or loads them from a file
 public class Account {
     private ArrayList<Transaction> transactions = new ArrayList<>();
     private double balance = 0;
 
+    // Checks the amount, adds the transaction to the list and updates the balance
     public void addTransaction(Transaction t) throws AmountException {
 
         if (t.getAmount() <= 0) {
@@ -14,9 +16,12 @@ public class Account {
         balance = t.applyTo(balance);
     }
 
+    // Window to read the current balance
     public double getBalance() {
         return balance;
     }
+
+    // Prints every transaction as Type | Description | Amount | Date
     public void showAllTransactions() {
         for (Transaction t : transactions) {
             String type = "Debit";
@@ -27,6 +32,7 @@ public class Account {
         }
     }
 
+    // Writes every transaction as one line in transactions.txt
     public void saveToFile() {
         try {
             BufferedWriter writer = new BufferedWriter(new FileWriter("transactions.txt"));
@@ -42,9 +48,9 @@ public class Account {
         } catch (IOException e) {
             System.out.println("Could not save: " + e.getMessage());
         }
-
-
     }
+
+    // Reads transactions.txt when the app starts and puts every transaction back in the wallet
     public void loadFromFile() {
         try {
             BufferedReader reader = new BufferedReader(new FileReader("transactions.txt"));
@@ -54,23 +60,19 @@ public class Account {
                 double amount = Double.parseDouble(parts[2]);
                 if (parts[0].equals("Credit")) {
                     addTransaction(new Credit(parts[1], amount, parts[3]));
-                }
-                else {
+                } else {
                     addTransaction(new Debit(parts[1], amount, parts[3]));
                 }
             }
             reader.close();
-        }
-        catch (FileNotFoundException e) {
+        } catch (FileNotFoundException e) {
             System.out.println("No saved data yet. Starting fresh.");
-        }
-    catch (AmountException e) {
-        System.out.println("Wrong input: " + e.getMessage());
-        }
-        catch (IOException e) {
+        } catch (AmountException e) {
+            System.out.println("Wrong input: " + e.getMessage());
+        } catch (IOException e) {
             System.out.println("Loading problem: " + e.getMessage());
         }
     }
-    }
+}
 
 
