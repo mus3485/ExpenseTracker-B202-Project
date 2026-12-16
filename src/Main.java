@@ -1,32 +1,64 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to Expense Tracker");
-        Credit income = new Credit("Part time income", 1350, "2026-10-12");
-        System.out.println(income.getDescription());
-        System.out.println(income.getAmount());
-        System.out.println(income.getDate());
-        System.out.println("New Balance: " + income.applyTo(0));
-
-        Debit food = new Debit("Groceries", 50, "2026-12-13");
-        System.out.println(food.getDescription());
-        System.out.println(food.getAmount());
-        System.out.println(food.getDate());
-        System.out.println("New Balance: " + food.applyTo(1350));
-
+        Scanner input = new Scanner(System.in);
         Account wallet = new Account();
         wallet.loadFromFile();
-        System.out.println("Loaded balance: " + wallet.getBalance());
-        wallet.showAllTransactions();
-        try {
-            wallet.addTransaction(income);
-            wallet.addTransaction(food);
-            System.out.println("Wallet balance: " + wallet.getBalance());
-            wallet.saveToFile();
-            wallet.addTransaction(new Debit("Mistake", 0, "2026-12-14"));
-        }
-        catch (AmountException e) {
-            System.out.println(e.getMessage());
-        }
+        boolean running = true;
+        while (running) {
+            System.out.println("Menu");
+            System.out.println("1. Add credit (cash in)");
+            System.out.println("2. Add debit (cash out)");
+            System.out.println("3. Show all transactions");
+            System.out.println("4. Show balance");
+            System.out.println("5. Save and exit");
+            System.out.print("Choose an option: ");
+            String choice = input.nextLine();
 
+            if (choice.equals("1") || choice.equals("2")) {
+                System.out.print("Enter description: ");
+                String description = input.nextLine();
+                System.out.print("Enter amount: ");
+                String amountText = input.nextLine();
+                System.out.print("Enter date (YYYY-MM-DD): ");
+                String date = input.nextLine();
+                try {
+                    double amount = Double.parseDouble(amountText);
+                    if (choice.equals("1")) {
+                        wallet.addTransaction(new Credit(description, amount, date));
+                        System.out.println("Credit added");
+                    }
+                    else {
+                        wallet.addTransaction(new Debit(description, amount, date));
+                        System.out.println("Debit added");
+                    }
+                }
+                catch (NumberFormatException e) {
+                    System.out.println("Please enter a valid number.");
+                }
+                catch (AmountException e) {
+                    System.out.println(e.getMessage());
+                }
+
+            }
+            else if (choice.equals("3")) {
+                wallet.showAllTransactions();
+            }
+            else if (choice.equals("4")) {
+                System.out.println("Balance: " + wallet.getBalance());
+            }
+            else if (choice.equals("5")) {
+                wallet.saveToFile();
+                running = false;
+                System.out.println("Data saved");
+            }
+            else {
+                System.out.println("Invalid option. Please choose 1 to 5.");
+            }
+
+
+        }
     }
 }
