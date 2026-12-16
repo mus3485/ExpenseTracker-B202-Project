@@ -17,6 +17,15 @@ public class Account {
     public double getBalance() {
         return balance;
     }
+    public void showAllTransactions() {
+        for (Transaction t : transactions) {
+            String type = "Debit";
+            if (t instanceof Credit) {
+                type = "Credit";
+            }
+            System.out.println(type + " | " + t.getDescription() + " | " + t.getAmount() + " | " + t.getDate());
+        }
+    }
 
     public void saveToFile() {
         try {
