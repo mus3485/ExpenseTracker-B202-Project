@@ -18,9 +18,9 @@ It's a simple console based java app which keeps track of debit and credit while
 3. In the Console choose options from 1 to 5.
 
 ### For Command Prompt
-
+Open Command Prompt inside the project folder (the folder that has `src` in it), then run:
 ```
-cd ExpenseTracker
+
 javac -d out src/*.java
 java -cp out Main
 ```
